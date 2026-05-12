@@ -13,9 +13,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: .fromSeed(
-          seedColor: const Color.fromARGB(255, 11, 17, 20),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        useMaterial3: true,
       ),
       home: const MyHomePage(title: 'Meu primeiro app Flutter'),
       debugShowCheckedModeBanner: false,
@@ -50,44 +49,47 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-        title: Text(widget.title),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: .center,
-          children: [
-            const Text(
-              'Você clicou no botão:',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight(600)),
-            ),
-            Text(
-              '$_counter vezes',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+          title: Text(widget.title),
+          centerTitle: true,
         ),
-      ),
-      floatingActionButton: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const SizedBox(width: 25),
-          FloatingActionButton(
-            onPressed: _decrementCounter,
-            tooltip: 'Reduzir',
-            child: const Icon(Icons.remove),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: .center,
+            children: [
+              const Text(
+                'Você clicou no botão:',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight(600)),
+              ),
+              Text(
+                '$_counter vezes',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+            ],
           ),
-          const SizedBox(width: 250),
-          FloatingActionButton(
-            onPressed: _incrementCounter,
-            tooltip: 'Adicionar',
-            child: const Icon(Icons.add),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        floatingActionButton: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 23.0, vertical: 16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              FloatingActionButton(
+                onPressed: _decrementCounter,
+                tooltip: 'Reduzir',
+                child: const Icon(Icons.remove),
+              ),
+              FloatingActionButton(
+                onPressed: _incrementCounter,
+                tooltip: 'Adicionar',
+                child: const Icon(Icons.add),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
